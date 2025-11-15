@@ -32,6 +32,19 @@ RUN rosdep update
 
 # ROS 2 env + quality-of-life
 RUN echo "source /opt/ros/humble/setup.bash" >> /home/${USERNAME}/.bashrc
+
+# add killros2 helper function into bashrc
+RUN echo '' >> /home/${USERNAME}/.bashrc && \
+    echo '# Kill common ROS 2 processes' >> /home/${USERNAME}/.bashrc && \
+    echo 'killros2() {' >> /home/${USERNAME}/.bashrc && \
+    echo '  echo "Killing ROS 2 related processes..."' >> /home/${USERNAME}/.bashrc && \
+    echo '  pkill -f "ros2 run"    || true' >> /home/${USERNAME}/.bashrc && \
+    echo '  pkill -f "ros2 launch" || true' >> /home/${USERNAME}/.bashrc && \
+    echo '  pkill -x rviz2         || true' >> /home/${USERNAME}/.bashrc && \
+    echo '  pkill -x gz            || true' >> /home/${USERNAME}/.bashrc && \
+    echo '  pkill -x gazebo        || true' >> /home/${USERNAME}/.bashrc && \
+    echo '}' >> /home/${USERNAME}/.bashrc
+
 ENV QT_X11_NO_MITSHM=1
 
 # ROS 2 workspace (colcon)
